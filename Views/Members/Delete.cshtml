@@ -1,0 +1,12 @@
+@model Member
+@{ ViewData["Title"] = "Изтрий член"; }
+
+<h2 class="mb-4 text-danger">🗑️ Изтриване на член</h2>
+<div class="card p-4" style="max-width:460px">
+    <p>Сигурни ли сте, че искате да изтриете члена <strong>@Model.FullName</strong>?</p>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger me-2">Да, изтрий</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Отказ</a>
+    </form>
+</div>

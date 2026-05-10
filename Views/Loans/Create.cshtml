@@ -1,0 +1,31 @@
+@model Loan
+@{ ViewData["Title"] = "Нов заем"; }
+
+<h2 class="mb-4">➕ Нов заем</h2>
+<div class="card p-4" style="max-width:520px">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="mb-3">
+            <label asp-for="BookId" class="form-label fw-semibold">Книга</label>
+            <select asp-for="BookId" asp-items="ViewBag.Books" class="form-select">
+                <option value="">-- Избери книга --</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MemberId" class="form-label fw-semibold">Член</label>
+            <select asp-for="MemberId" asp-items="ViewBag.Members" class="form-select">
+                <option value="">-- Избери член --</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="LoanDate" class="form-label fw-semibold"></label>
+            <input asp-for="LoanDate" type="date" class="form-control" />
+        </div>
+        <div class="mb-4">
+            <label asp-for="ReturnDate" class="form-label fw-semibold">Дата на връщане (незадължително)</label>
+            <input asp-for="ReturnDate" type="date" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary me-2">Запази</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Назад</a>
+    </form>
+</div>

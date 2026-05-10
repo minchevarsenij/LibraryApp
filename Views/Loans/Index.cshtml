@@ -1,0 +1,37 @@
+@model IEnumerable<Loan>
+@{ ViewData["Title"] = "Заеми"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>📋 Заеми</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Нов заем</a>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Книга</th><th>Член</th><th>Взета на</th><th>Върната на</th><th>Статус</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var l in Model)
+                {
+                    <tr>
+                        <td>@l.Book?.Title</td>
+                        <td>@l.Member?.FullName</td>
+                        <td>@l.LoanDate.ToShortDateString()</td>
+                        <td>@(l.ReturnDate.HasValue ? l.ReturnDate.Value.ToShortDateString() : "—")</td>
+                        <td>
+                            @if (l.ReturnDate.HasValue)
+                            { <span class="badge bg-success">Върната</span> }
+                            else
+                            { <span class="badge bg-warning text-dark">Активен</span> }
+                        </td>
+                        <td>
+                            <a asp-action="Edit"   asp-route-id="@l.Id" class="btn btn-sm btn-outline-warning">Редакция</a>
+                            <a asp-action="Delete" asp-route-id="@l.Id" class="btn btn-sm btn-outline-danger">Изтрий</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

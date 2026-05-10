@@ -1,0 +1,32 @@
+@model Book
+@{ ViewData["Title"] = "Детайли"; }
+
+<h2 class="mb-4">📖 @Model.Title</h2>
+<div class="card p-4 mb-3" style="max-width:520px">
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Автор</dt>   <dd class="col-sm-8">@Model.Author</dd>
+        <dt class="col-sm-4">ISBN</dt>    <dd class="col-sm-8">@(Model.ISBN ?? "—")</dd>
+        <dt class="col-sm-4">Година</dt> <dd class="col-sm-8">@Model.YearPublished</dd>
+        <dt class="col-sm-4">Заеми</dt>  <dd class="col-sm-8">@Model.Loans.Count</dd>
+    </dl>
+</div>
+
+@if (Model.Loans.Any())
+{
+    <h5>История на заемите</h5>
+    <table class="table table-sm table-bordered" style="max-width:600px">
+        <thead><tr><th>Член</th><th>Взета на</th><th>Върната на</th></tr></thead>
+        <tbody>
+            @foreach (var l in Model.Loans)
+            {
+                <tr>
+                    <td>@l.Member?.FullName</td>
+                    <td>@l.LoanDate.ToShortDateString()</td>
+                    <td>@(l.ReturnDate.HasValue ? l.ReturnDate.Value.ToShortDateString() : "не е върната")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary mt-2">Назад</a>
